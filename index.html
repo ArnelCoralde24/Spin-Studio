@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>Spin Studio — Make a choice</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#101820;--panel:#17232c;--panel2:#1c2b35;--line:#30414b;--muted:#9aabb3;--text:#f4f3ed;--gold:#f2c879;--mint:#91d9c2;--danger:#f18b82;--shadow:0 24px 70px #0006}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 18% 0%,#29414b 0,transparent 38%),radial-gradient(ellipse at 95% 35%,#3b3026 0,transparent 30%),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.shell{max-width:1200px;margin:auto;padding:26px 24px 54px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#f4d18c,#c58b48);display:grid;place-items:center;color:#1b252a;font-size:22px;box-shadow:0 8px 28px #d9aa6040}.brand h1{font-size:18px;letter-spacing:.12em;margin:0;font-weight:800}.brand small{display:block;color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:.13em;margin-top:3px}.top-actions{display:flex;gap:9px;flex-wrap:wrap}.btn{padding:11px 15px;border-radius:12px;background:#263741;color:var(--text);border:1px solid #3b4c55;font-weight:700;font-size:12px;transition:.2s}.btn:hover{transform:translateY(-2px);background:#324650}.btn.primary{background:var(--gold);color:#222a2c;border-color:var(--gold)}.btn.primary:hover{background:#ffda98}.btn.ghost{background:transparent}.btn.danger{color:#ffaaa1}.hero{margin:0 0 24px}.eyebrow{font:11px 'DM Mono',monospace;letter-spacing:.18em;color:var(--mint);text-transform:uppercase}.hero h2{font-size:clamp(28px,4vw,43px);line-height:1.08;margin:9px 0 8px;letter-spacing:-.045em}.hero p{margin:0;color:var(--muted);font-size:14px}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.85fr);gap:20px;align-items:start}.panel{background:linear-gradient(145deg,#1b2a33ed,#14212aed);border:1px solid #344650;border-radius:22px;box-shadow:var(--shadow);overflow:hidden}.wheel-panel{padding:22px;display:flex;flex-direction:column;align-items:center}.wheel-wrap{position:relative;width:min(100%,520px);aspect-ratio:1;display:grid;place-items:center;margin:2px auto 18px}.wheel-wrap:before{content:"";position:absolute;inset:4%;border-radius:50%;box-shadow:0 0 0 1px #ffffff12,0 20px 55px #0008}.wheel{width:100%;height:100%;filter:drop-shadow(0 14px 24px #0007);transition:transform 5.2s cubic-bezier(.12,.78,.12,1);will-change:transform}.pointer{position:absolute;z-index:3;top:0;left:50%;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:38px solid var(--gold);filter:drop-shadow(0 4px 4px #0008)}.hub{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#f9dfa7,#bd8847);border:7px solid #f7e7c7;box-shadow:0 4px 15px #0008;z-index:2;display:grid;place-items:center;color:#273139;font-size:clamp(10px,2vw,17px);font-weight:900}.spin-row{display:flex;gap:10px;width:100%;justify-content:center;align-items:center}.spin-btn{min-width:180px;padding:17px 30px;border-radius:16px;background:linear-gradient(135deg,#f5d89e,#d7a85f);color:#252b2d;font-size:14px;font-weight:900;letter-spacing:.13em;box-shadow:0 10px 25px #d3a45c35;transition:.2s}.spin-btn:hover{transform:translateY(-3px);box-shadow:0 15px 32px #d3a45c55}.spin-btn:disabled{opacity:.55;cursor:wait;transform:none}.round-btn{width:48px;height:48px;border-radius:14px;background:#293b44;color:#e8e9e2;border:1px solid #43545c;font-size:17px}.right{display:flex;flex-direction:column;gap:16px}.section{padding:19px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.section h3{margin:0;font-size:13px;letter-spacing:.04em}.section-head span{color:var(--muted);font:10px 'DM Mono',monospace}.choice-list{display:flex;flex-direction:column;gap:8px;max-height:290px;overflow:auto;padding-right:3px}.choice{display:flex;align-items:center;gap:9px;background:#22333c;border:1px solid #344750;border-radius:11px;padding:8px 9px}.swatch{width:12px;height:12px;border-radius:4px;flex:none}.choice input{background:transparent;border:0;color:var(--text);width:100%;min-width:0;font-size:12px;outline:none}.choice button{background:transparent;color:#9aabb3;font-size:16px;padding:0 3px}.choice button:hover{color:var(--danger)}.add-row{display:flex;gap:8px;margin-top:11px}.add-row input,.name-input{background:#101c23;border:1px solid #3a4d57;color:var(--text);border-radius:11px;padding:11px 12px;min-width:0;width:100%;font-size:12px}.add-row .btn{white-space:nowrap}.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.tools .btn{padding:9px 11px;font-size:11px}.result{padding:17px;border-radius:15px;background:linear-gradient(135deg,#263c42,#27342e);border:1px solid #51665d;min-height:88px}.result small{color:var(--mint);font:10px 'DM Mono',monospace;letter-spacing:.14em}.result strong{display:block;font-size:23px;line-height:1.2;margin-top:6px;overflow-wrap:anywhere}.result.empty strong{font-size:14px;color:var(--muted);font-weight:500}.library{display:flex;flex-direction:column;gap:8px;max-height:180px;overflow:auto}.saved{display:flex;align-items:center;gap:8px;padding:9px 10px;background:#22333c;border:1px solid #344750;border-radius:10px}.saved span{font-size:12px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.saved button{background:transparent;color:var(--muted);padding:3px}.saved button:hover{color:var(--gold)}.history{display:flex;flex-direction:column;gap:7px}.history-item{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#dce2df;padding-bottom:7px;border-bottom:1px solid #ffffff12}.history-item time{color:var(--muted);font:10px 'DM Mono',monospace;white-space:nowrap}.foot{display:flex;justify-content:space-between;gap:12px;margin-top:20px;color:#7f929b;font:10px 'DM Mono',monospace;letter-spacing:.05em}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f2d18f;color:#1c292d;padding:12px 17px;border-radius:12px;font-size:12px;font-weight:800;box-shadow:var(--shadow);transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}.modal-back{position:fixed;inset:0;background:#071015c9;display:none;place-items:center;padding:18px;z-index:15}.modal-back.show{display:grid}.modal{width:min(100%,420px);background:#1b2a33;border:1px solid #52636b;border-radius:20px;padding:22px;box-shadow:var(--shadow)}.modal h3{margin:0 0 8px}.modal p{color:var(--muted);font-size:12px}.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.wheel-wrap{width:min(100%,460px)}.right{display:grid;grid-template-columns:1fr 1fr}.right .section:first-child{grid-column:1/-1}}
+@media(max-width:560px){.shell{padding:18px 13px 35px}.top{align-items:flex-start;flex-direction:column;margin-bottom:24px}.top-actions{width:100%}.top-actions .btn{flex:1}.hero h2{font-size:32px}.layout{gap:13px}.wheel-panel{padding:13px}.wheel-wrap{width:100%;margin:4px auto 15px}.spin-btn{flex:1;min-width:0;padding:16px 10px}.right{display:flex}.section{padding:16px}.foot{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+  <div class="brand"><div class="brandmark">✳</div><div><h1>SPIN STUDIO</h1><small>MAKE A CHOICE. HAVE SOME FUN.</small></div></div>
+  <div class="top-actions"><button class="btn ghost" id="newWheel">＋ New wheel</button><button class="btn" id="shareBtn">↗ Share wheel</button><button class="btn" id="exportBtn">↓ Export</button></div>
+</header>
+<section class="hero"><div class="eyebrow">YOUR LITTLE DECISION MACHINE</div><h2>Let the wheel decide.</h2><p>Add your options, give it a spin, and see where it lands.</p></section>
+<main class="layout">
+  <section class="panel wheel-panel">
+    <div class="wheel-wrap"><div class="pointer"></div><canvas id="wheel" class="wheel" width="900" height="900" aria-label="Spin wheel"></canvas><div class="hub">SPIN</div></div>
+    <div class="spin-row"><button class="round-btn" id="shuffleBtn" title="Shuffle choices">⤨</button><button class="spin-btn" id="spinBtn">SPIN THE WHEEL</button><button class="round-btn" id="soundBtn" title="Toggle sound">♫</button></div>
+    <div class="result empty" id="result" style="width:100%;margin-top:17px"><small>THE RESULT</small><strong>Your answer is waiting…</strong></div>
+  </section>
+  <aside class="right">
+    <section class="panel section">
+      <div class="section-head"><h3>Wheel options</h3><span id="countLabel">0 / 24</span></div>
+      <input class="name-input" id="wheelName" maxlength="40" value="My wheel" aria-label="Wheel name" style="margin-bottom:11px">
+      <div class="choice-list" id="choiceList"></div>
+      <div class="add-row"><input id="newChoice" maxlength="45" placeholder="Add an option…" aria-label="New option"><button class="btn primary" id="addBtn">Add</button></div>
+      <div class="tools"><button class="btn" id="resetBtn">Reset</button><button class="btn" id="paletteBtn">Change colors</button><button class="btn" id="clearHistoryBtn">Clear history</button></div>
+    </section>
+    <section class="panel section">
+      <div class="section-head"><h3>My wheels</h3><span>THIS DEVICE</span></div>
+      <div class="library" id="library"></div>
+      <div class="tools"><button class="btn" id="saveBtn">Save this wheel</button><button class="btn" id="importBtn">Import JSON</button><input type="file" id="importFile" accept="application/json,.json" hidden></div>
+    </section>
+    <section class="panel section">
+      <div class="section-head"><h3>Recent results</h3><span id="historyCount">0 SPINS</span></div>
+      <div class="history" id="history"><div class="history-item"><span>No spins yet</span></div></div>
+    </section>
+  </aside>
+</main>
+<footer class="foot"><span>SPIN STUDIO · NO ACCOUNT NEEDED</span><span>PERSONAL DATA STAYS IN THIS BROWSER</span></footer>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-back" id="modal"><div class="modal"><h3 id="modalTitle">Start a new wheel?</h3><p id="modalText">Your current wheel can be saved before starting fresh.</p><div class="modal-actions"><button class="btn" id="cancelModal">Cancel</button><button class="btn primary" id="confirmModal">Continue</button></div></div></div>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const palettes = [
+ ['#ef8b72','#e8b65e','#91c9b6','#769cc6','#b89acb','#e28eaa','#b8c77a','#d5a17d'],
+ ['#e7a75f','#d97868','#a7c2a2','#739eb7','#b2a0c8','#e5c978','#8bb9ad','#c88d9b'],
+ ['#f08a78','#f3c96b','#79b7a6','#6d91c7','#a58dc4','#d77fa4','#9ebd75','#d9a27b']
+];
+let paletteIndex=0, choices=['Pizza','Burger','Sushi','Tacos','Pasta','Salad'], wheelName='My wheel';
+let saved=[], history=[], rotation=0, spinning=false, soundOn=true, audioCtx=null, toastTimer;
+const storageKey='spin-studio-v1';
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function safeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveState(){localStorage.setItem(storageKey,JSON.stringify({choices,wheelName,paletteIndex,saved,history:history.slice(0,20)}))}
+function loadState(){try{const d=JSON.parse(localStorage.getItem(storageKey)||'{}');if(Array.isArray(d.choices)&&d.choices.length)choices=d.choices.slice(0,24);if(d.wheelName)wheelName=d.wheelName;if(Number.isInteger(d.paletteIndex))paletteIndex=d.paletteIndex%palettes.length;if(Array.isArray(d.saved))saved=d.saved;if(Array.isArray(d.history))history=d.history}catch{}}
+function color(i){return palettes[paletteIndex][i%palettes[paletteIndex].length]}
+function draw(){
+ const c=$('wheel'),ctx=c.getContext('2d'),cx=450,cy=450,r=420,n=choices.length;ctx.clearRect(0,0,900,900);
+ if(!n){ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle='#34454c';ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 34px Manrope';ctx.textAlign='center';ctx.fillText('ADD OPTIONS',cx,cy);return}
+ const arc=Math.PI*2/n;
+ choices.forEach((label,i)=>{const start=-Math.PI/2+i*arc,end=start+arc;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,end);ctx.closePath();ctx.fillStyle=color(i);ctx.fill();ctx.strokeStyle='#18242a';ctx.lineWidth=7;ctx.stroke();
+ ctx.save();ctx.translate(cx,cy);ctx.rotate(start+arc/2);ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle='#1d2a2d';let fs=Math.max(17,Math.min(30,330/Math.max(label.length,9)));ctx.font=`800 ${fs}px Manrope`;let txt=label;while(ctx.measureText(txt).width>300&&txt.length>4)txt=txt.slice(0,-1);if(txt!==label)txt+='…';ctx.fillText(txt,r-34,0);ctx.restore()});
+ ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle='#f7e4bf';ctx.lineWidth=9;ctx.stroke();
+}
+function renderChoices(){
+ $('choiceList').innerHTML=choices.map((v,i)=>`<div class="choice"><span class="swatch" style="background:${color(i)}"></span><input aria-label="Option ${i+1}" data-index="${i}" value="${safeText(v)}" maxlength="45"><button data-remove="${i}" aria-label="Remove ${safeText(v)}">×</button></div>`).join('');
+ $('countLabel').textContent=`${choices.length} / 24`;draw();
+}
+function renderLibrary(){
+ $('library').innerHTML=saved.length?saved.map((w,i)=>`<div class="saved"><span title="${safeText(w.name)}">${safeText(w.name)}</span><button data-load="${i}" title="Load wheel">Open</button><button data-delete="${i}" title="Delete wheel">×</button></div>`).join(''):'<div class="history-item"><span>No saved wheels yet</span></div>';
+}
+function renderHistory(){
+ $('historyCount').textContent=`${history.length} SPINS`;
+ $('history').innerHTML=history.length?history.slice(0,8).map(h=>`<div class="history-item"><span>${safeText(h.value)}</span><time>${safeText(h.time)}</time></div>`).join(''):'<div class="history-item"><span>No spins yet</span></div>';
+}
+function sync(){ $('wheelName').value=wheelName;renderChoices();renderLibrary();renderHistory();saveState()}
+function addChoice(){const v=$('newChoice').value.trim();if(!v)return;if(choices.length>=24){toast('Maximum of 24 options');return}choices.push(v);$('newChoice').value='';renderChoices();saveState()}
+function addHistory(v){history.unshift({value:v,time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})});history=history.slice(0,20);renderHistory();saveState()}
+function tick(){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=650+Math.random()*250;g.gain.value=.025;o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.035)}catch{}}
+function spin(){
+ if(spinning||choices.length<2){toast(choices.length<2?'Add at least 2 options':'Wheel is spinning');return}
+ spinning=true;$('spinBtn').disabled=true;$('spinBtn').textContent='SPINNING…';
+ const winner=Math.floor(Math.random()*choices.length),n=choices.length,arc=360/n;
+ // Canvas index zero begins at top and advances clockwise; rotate wheel so chosen slice center reaches pointer.
+ const center=winner*arc+arc/2;
+ const target=((360-center)%360)+360*6+Math.random()*arc*.25;
+ rotation+=target;const c=$('wheel');c.style.transition='transform 5.2s cubic-bezier(.12,.78,.12,1)';c.style.transform=`rotate(${rotation}deg)`;
+ const duration=5200;let start=performance.now(),last=0;function animate(now){if(now-start<duration){const elapsed=now-start;const progress=elapsed/duration;const step=Math.floor(progress*38);if(step!==last){tick();last=step}requestAnimationFrame(animate)}}requestAnimationFrame(animate);
+ setTimeout(()=>{spinning=false;$('spinBtn').disabled=false;$('spinBtn').textContent='SPIN THE WHEEL';const value=choices[winner];$('result').classList.remove('empty');$('result').innerHTML=`<small>THE WINNER IS</small><strong>${safeText(value)}</strong>`;addHistory(value)},5350)
+}
+function makeShare(){const payload={v:1,name:wheelName,choices,paletteIndex};const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(payload))));const url=location.href.split('#')[0]+'#wheel='+encoded;navigator.clipboard?.writeText(url).then(()=>toast('Share link copied!')).catch(()=>prompt('Copy this share link:',url));}
+function loadShare(){if(!location.hash.startsWith('#wheel='))return;try{const raw=decodeURIComponent(escape(atob(location.hash.slice(7))));const d=JSON.parse(raw);if(d.v===1&&Array.isArray(d.choices)&&d.choices.length>=2&&d.choices.length<=24){choices=d.choices.map(x=>String(x).slice(0,45));wheelName=String(d.name||'Shared wheel').slice(0,40);paletteIndex=(Number(d.paletteIndex)||0)%palettes.length;history=[];toast('Shared wheel loaded');history.replaceState?null:null;}}catch{toast('This share link is invalid')}}
+$('addBtn').onclick=addChoice;$('newChoice').addEventListener('keydown',e=>{if(e.key==='Enter')addChoice()});
+$('choiceList').addEventListener('input',e=>{if(e.target.matches('input[data-index]')){choices[+e.target.dataset.index]=e.target.value;draw();saveState()}});
+$('choiceList').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(b){choices.splice(+b.dataset.remove,1);renderChoices();saveState()}});
+$('wheelName').oninput=e=>{wheelName=e.target.value.slice(0,40);saveState()};
+$('spinBtn').onclick=spin;$('shuffleBtn').onclick=()=>{for(let i=choices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]]}renderChoices();saveState();toast('Choices shuffled')};
+$('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'♫':'♪';toast(soundOn?'Sound on':'Sound off')};
+$('paletteBtn').onclick=()=>{paletteIndex=(paletteIndex+1)%palettes.length;renderChoices();saveState();toast('Color palette changed')};
+$('resetBtn').onclick=()=>{choices=['Pizza','Burger','Sushi','Tacos','Pasta','Salad'];wheelName='My wheel';rotation=0;$('wheel').style.transition='none';$('wheel').style.transform='rotate(0deg)';$('result').classList.add('empty');$('result').innerHTML='<small>THE RESULT</small><strong>Your answer is waiting…</strong>';sync();toast('Wheel reset')};
+$('clearHistoryBtn').onclick=()=>{history=[];renderHistory();saveState();toast('History cleared')};
+$('saveBtn').onclick=()=>{const item={name:wheelName||'Untitled wheel',choices:[...choices],paletteIndex};const i=saved.findIndex(w=>w.name===item.name);if(i>=0)saved[i]=item;else saved.unshift(item);renderLibrary();saveState();toast('Wheel saved on this device')};
+$('library').addEventListener('click',e=>{const l=e.target.closest('[data-load]'),d=e.target.closest('[data-delete]');if(l){const w=saved[+l.dataset.load];choices=[...w.choices];wheelName=w.name;paletteIndex=w.paletteIndex||0;sync();toast('Wheel opened')}if(d){saved.splice(+d.dataset.delete,1);renderLibrary();saveState();toast('Saved wheel deleted')}});
+$('newWheel').onclick=()=>{showModal('Start a new wheel?','Save your current wheel first if you want to keep it.',()=>{choices=['Option 1','Option 2','Option 3','Option 4'];wheelName='New wheel';history=[];rotation=0;$('wheel').style.transition='none';$('wheel').style.transform='rotate(0deg)';$('result').classList.add('empty');$('result').innerHTML='<small>THE RESULT</small><strong>Your answer is waiting…</strong>';sync()})};
+$('shareBtn').onclick=makeShare;
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({name:wheelName,choices,paletteIndex},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(wheelName||'spin-wheel').replace(/[^a-z0-9-_]/gi,'-')+'.json';a.click();URL.revokeObjectURL(a.href);toast('Wheel exported')};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.choices)||d.choices.length<2||d.choices.length>24)throw Error();choices=d.choices.map(x=>String(x).slice(0,45));wheelName=String(d.name||'Imported wheel').slice(0,40);paletteIndex=(Number(d.paletteIndex)||0)%palettes.length;sync();toast('Wheel imported')}catch{toast('Invalid wheel file')}e.target.value=''};
+let modalAction=null;function showModal(t,p,fn){$('modalTitle').textContent=t;$('modalText').textContent=p;modalAction=fn;$('modal').classList.add('show')}
+$('cancelModal').onclick=()=>$('modal').classList.remove('show');$('confirmModal').onclick=()=>{$('modal').classList.remove('show');modalAction?.()};
+loadState();loadShare();sync();
+})();
+</script>
+</body></html>
